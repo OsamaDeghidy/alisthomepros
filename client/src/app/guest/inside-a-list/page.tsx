@@ -46,6 +46,20 @@ export default function GuestInsideAListPage() {
   const publishedVideos = useMemo(() => getPublishedVideos(), []);
   const featuredVideo = useMemo(() => getFeaturedVideo(), []);
 
+  const availableCategories = useMemo(() => {
+    return VIDEO_CATEGORIES.filter(
+      (cat) =>
+        cat === 'All Videos' ||
+        publishedVideos.some((video) => video.categories.includes(cat))
+    );
+  }, [publishedVideos]);
+
+  const availableRoleCards = useMemo(() => {
+    return ROLE_LEARNING_CARDS.filter((card) =>
+      publishedVideos.some((video) => video.categories.includes(card.filterCategory))
+    );
+  }, [publishedVideos]);
+
   const filteredVideos = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return publishedVideos.filter((video) => {
@@ -205,26 +219,28 @@ export default function GuestInsideAListPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2.5" role="group" aria-label="Video categories">
-              {VIDEO_CATEGORIES.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all border ${
-                      isActive
-                        ? 'bg-gray-950 dark:bg-primary-600 text-white border-gray-950 dark:border-primary-600 shadow-md'
-                        : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400'
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
+            {availableCategories.length > 1 && (
+              <div className="flex flex-wrap items-center justify-center gap-2.5" role="group" aria-label="Video categories">
+                {availableCategories.map((category) => {
+                  const isActive = selectedCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setSelectedCategory(category)}
+                      className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all border ${
+                        isActive
+                          ? 'bg-gray-950 dark:bg-primary-600 text-white border-gray-950 dark:border-primary-600 shadow-md'
+                          : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400'
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Video Grid or Honest Empty State */}
@@ -307,51 +323,53 @@ export default function GuestInsideAListPage() {
         </div>
       </section>
 
-      {/* 4. Learn by Role */}
-      <section className="py-24 px-4 bg-white dark:bg-gray-900 border-y border-gray-100 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="inline-block text-[11px] font-black uppercase tracking-[0.25em] text-[#B8960C]">
-              Role Playlists
-            </span>
-            <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-gray-950 dark:text-white">
-              Learn by Role
-            </h2>
-          </div>
+      {/* 4. Learn by Role (only shown when at least one role has published videos) */}
+      {availableRoleCards.length > 0 && (
+        <section className="py-24 px-4 bg-white dark:bg-gray-900 border-y border-gray-100 dark:border-gray-800">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+              <span className="inline-block text-[11px] font-black uppercase tracking-[0.25em] text-[#B8960C]">
+                Role Playlists
+              </span>
+              <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-gray-950 dark:text-white">
+                Learn by Role
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ROLE_LEARNING_CARDS.map((card) => {
-              const Icon = ROLE_ICONS[card.role];
-              return (
-                <div
-                  key={card.role}
-                  className="bg-[#fcfdff] dark:bg-gray-950 rounded-[2rem] p-8 border border-gray-200 dark:border-gray-800 flex flex-col gap-6 hover:border-primary-500 transition-all"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
-                  </div>
-                  <div className="space-y-3 flex-1">
-                    <h3 className="text-2xl font-black tracking-tight text-gray-950 dark:text-white">
-                      {card.role}
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
-                      {card.description}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectRoleCategory(card.filterCategory)}
-                    className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary-600 dark:text-primary-400 hover:underline text-left"
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {availableRoleCards.map((card) => {
+                const Icon = ROLE_ICONS[card.role];
+                return (
+                  <div
+                    key={card.role}
+                    className="bg-[#fcfdff] dark:bg-gray-950 rounded-[2rem] p-8 border border-gray-200 dark:border-gray-800 flex flex-col gap-6 hover:border-primary-500 transition-all"
                   >
-                    {card.ctaLabel}
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </button>
-                </div>
-              );
-            })}
+                    <div className="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center">
+                      <Icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+                    </div>
+                    <div className="space-y-3 flex-1">
+                      <h3 className="text-2xl font-black tracking-tight text-gray-950 dark:text-white">
+                        {card.role}
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
+                        {card.description}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectRoleCategory(card.filterCategory)}
+                      className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary-600 dark:text-primary-400 hover:underline text-left"
+                    >
+                      {card.ctaLabel}
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 5. Concise Verified Ecosystem Overview */}
       <section className="py-24 px-4 bg-gray-950 text-white relative overflow-hidden">
@@ -373,7 +391,7 @@ export default function GuestInsideAListPage() {
             {[
               {
                 title: 'Milestone Tracking',
-                desc: 'Homeowners pay Home Pros directly. A-List does not collect or hold project payments.',
+                desc: 'Track project progress and milestones in the app.',
               },
               {
                 title: 'Messaging System',
@@ -533,7 +551,7 @@ export default function GuestInsideAListPage() {
                   src={activeVideo.videoUrl}
                   title={activeVideo.title}
                   className="w-full h-full"
-                  allow="fullscreen; picture-in-picture"
+                  allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen
                 />
               )}

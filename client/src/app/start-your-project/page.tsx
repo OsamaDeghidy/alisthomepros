@@ -123,6 +123,7 @@ export default function PostYourProjectPage() {
     description: ''
   });
   const [termsConsent, setTermsConsent] = useState(false);
+  const [accountSmsConsent, setAccountSmsConsent] = useState(false);
   const [smsMarketingConsent, setSmsMarketingConsent] = useState(false);
 
   useEffect(() => {
@@ -157,7 +158,8 @@ Property Address/Area: ${formData.address}
 Timeline: ${formData.timeline}
 Budget: ${formData.budget || 'Not specified'}
 Terms & Match Consent: ${termsConsent ? 'Yes' : 'No'}
-SMS/Marketing Consent: ${smsMarketingConsent ? 'Yes' : 'No'}
+Account/Project SMS Consent: ${accountSmsConsent ? 'Yes' : 'No'}
+Marketing SMS/Calls Consent: ${smsMarketingConsent ? 'Yes' : 'No'}
 
 Description:
 ${formData.description}
@@ -199,6 +201,7 @@ ${formData.description}
       description: ''
     });
     setTermsConsent(false);
+    setAccountSmsConsent(false);
     setSmsMarketingConsent(false);
     setFormSubmitted(false);
   };
@@ -288,7 +291,7 @@ ${formData.description}
           </h1>
           <div className="text-xl md:text-2xl text-white/60 font-medium leading-relaxed max-w-3xl mx-auto italic space-y-4">
             <p>
-              Whether you're improving your home, rental property, investment property, or commercial space, A-List Home Pros helps connect you with verified professionals you can trust.
+              Whether you're improving your home, rental property, investment property, or commercial space, A-List Home Pros helps connect you with independent Florida professionals. Look for the Verified badge.
             </p>
             <p className="text-white/80 font-black not-italic">
               No bidding wars. No spam. No guessing. Just qualified Florida Home Pros ready to help bring your project to life.
@@ -325,8 +328,8 @@ ${formData.description}
               },
               {
                 step: '02',
-                title: 'A List Vetted Match',
-                desc: 'Our founder personally reviews your submission and pairs you with exactly ONE license-verified A List Founding Pro suited for your scope. No spam, no list scrolling.'
+                title: 'A-List Match',
+                desc: 'An A-List team member reviews your submission and introduces you to a license-verified Home Pro suited to your scope.'
               },
               {
                 step: '03',
@@ -356,7 +359,7 @@ ${formData.description}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { icon: User, label: 'Personal Match by Founder', sub: 'No automated lead routing' },
+              { icon: User, label: 'Personal Review', sub: 'No automated lead routing' },
               { icon: ShieldCheck, label: 'Florida DBPR Vetted', sub: 'License active & verified' },
               { icon: Lock, label: 'Strict Privacy Guard', sub: 'Details never sold to bidders' },
               { icon: Clock, label: 'We aim to match you within 24-72 hours', sub: 'Direct personal service' }
@@ -605,6 +608,17 @@ ${formData.description}
                         and acknowledge the{' '}
                         <Link href="/privacy" className="underline text-gray-900 hover:text-primary-600">Privacy Policy</Link>.{' '}
                         I understand A-List may share my project details with the Home Pro I’m matched with.
+                      </span>
+                    </label>
+                    <label className="flex items-start gap-4 px-4 cursor-pointer group">
+                      <input
+                        type="checkbox"
+                        checked={accountSmsConsent}
+                        onChange={(e) => setAccountSmsConsent(e.target.checked)}
+                        className="mt-1 w-6 h-6 shrink-0 rounded-lg border-2 border-gray-200 text-primary-600 focus:ring-primary-500 cursor-pointer"
+                      />
+                      <span className="text-[11px] leading-relaxed font-medium text-gray-500">
+                        I agree to receive texts from A-List Home Pros about my account, appointments and projects. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.
                       </span>
                     </label>
                     <label className="flex items-start gap-4 px-4 cursor-pointer group">

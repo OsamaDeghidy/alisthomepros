@@ -43,9 +43,6 @@ export default function GuestInvestorsPage() {
               <Link href="/investor-contact" className="px-12 py-6 bg-white text-gray-950 rounded-[2rem] font-black text-xl uppercase tracking-tighter hover:bg-primary-500 hover:text-white transition-all shadow-2xl shadow-primary-500/20 text-center">
                 Request Investor Package
               </Link>
-              <button className="px-12 py-6 bg-white/5 border border-white/10 text-white rounded-[2rem] font-black text-xl uppercase tracking-tighter hover:bg-white/10 transition-all text-center">
-                Download Deck
-              </button>
            </div>
         </div>
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-20">

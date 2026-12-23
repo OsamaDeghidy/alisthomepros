@@ -65,7 +65,7 @@ export default function CommunityPage() {
               <div className="space-y-6">
                  <h2 className="text-3xl font-black text-gray-950 uppercase pr-12 tracking-tighter italic overflow-visible">Security Standards</h2>
                  <p className="text-lg text-gray-500 font-medium leading-relaxed italic pr-4">
-                   Maintain the security of your account and the ecosystem. Sharing credentials or attempting to circumvent platform payment systems is strictly prohibited to protect all parties.
+                   Maintain the security of your account and the ecosystem. Sharing login credentials or misusing the platform is prohibited. Property owners pay Home Pros directly, under their own written contract.
                  </p>
               </div>
            </div>

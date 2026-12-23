@@ -113,7 +113,7 @@ export default function GuestPricingPage() {
       { icon: MessageSquare, title: 'Direct Messaging', desc: 'Communicate securely within the ecosystem.' },
       { icon: Users, title: 'Crew Builder', desc: 'Form or join elite teams for complex projects.' },
       { icon: Star, title: 'Pro Visibility', desc: 'Stand out with the A-List verified badge.' },
-      { icon: Wallet, title: 'Milestone Tracking', desc: 'Homeowners pay Home Pros directly. A-List does not collect or hold project payments.' },
+      { icon: Wallet, title: 'Milestone Tracking', desc: 'Track project progress and milestones in the app.' },
       { icon: CreditCard, title: 'Direct Payments', desc: 'Homeowners pay Home Pros directly. A-List does not collect or hold project payments.' }
    ];
 
@@ -130,7 +130,7 @@ export default function GuestPricingPage() {
       },
       {
          feature: 'Verification',
-         trad: 'No verification — anyone can sign up',
+         trad: 'Verification varies by platform',
          alist: 'Look for the Verified badge'
       },
 
@@ -221,6 +221,11 @@ export default function GuestPricingPage() {
                         >
                            {tier.cta}
                         </Link>
+                        {tier.isPrimary && (
+                           <p className="mt-4 text-[11px] text-gray-500 font-medium leading-relaxed text-center">
+                              Renews automatically every month until you cancel. Cancel anytime in Settings &gt; Subscriptions.
+                           </p>
+                        )}
                      </div>
                   ))}
                </div>
@@ -235,7 +240,7 @@ export default function GuestPricingPage() {
             <div className="max-w-7xl mx-auto relative z-10">
                <div className="text-center mb-24">
                   <h2 className="text-4xl md:text-7xl font-black text-white mb-8 tracking-tighter">
-                     Three Steps to <br className="md:hidden" />
+                     Two Steps to <br className="md:hidden" />
                      the <GoldText>Gold</GoldText> Standard.
                   </h2>
                   <p className="text-white/40 font-medium text-lg max-w-2xl mx-auto italic">

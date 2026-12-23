@@ -19,8 +19,6 @@ export function middleware(request: NextRequest) {
     '/press': '/guest/press',
     '/articles': '/guest/articles',
     '/help': '/guest/help',
-    '/investors': '/guest/investors',
-    '/investor-contact': '/guest/investor-contact',
     '/community': '/guest/community',
     '/safety': '/guest/safety',
     '/contact': '/guest/contact',
@@ -29,6 +27,19 @@ export function middleware(request: NextRequest) {
 
   // Case-insensitive mapping for static pages
   const normalizedPath = pathname.toLowerCase();
+
+  // Temporarily unpublish Investors and Investor Contact until Jeffrey approves relaunch
+  if (
+    normalizedPath === '/investors' ||
+    normalizedPath === '/investor-contact' ||
+    normalizedPath === '/guest/investors' ||
+    normalizedPath === '/guest/investor-contact'
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/';
+    url.hash = '';
+    return NextResponse.redirect(url, 302);
+  }
 
   // Redirect old /media links permanently to Inside A-List video library
   if (normalizedPath === '/media' || normalizedPath === '/guest/media') {

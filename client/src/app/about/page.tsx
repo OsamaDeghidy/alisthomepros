@@ -74,21 +74,18 @@ export default function AboutPage() {
                   <p>
                      Many lead platforms sell the same lead to several contractors. We don’t.
                   </p>
-                  <p className="text-gray-950 font-black italic border-l-8 border-primary-500 pl-8 py-4 bg-primary-50/30 pr-4">
-                     Many lead platforms sell the same lead to several contractors. We don’t.
+                  <p>
+                     Contractors often pay for leads that other companies also receive. Property owners get calls from companies they didn’t choose.
                   </p>
                   <p>
-                     Contractors are burning ad budgets on recycled trash. Property owners are getting bombarded by calls from companies they never vetted. Trust has completely evaporated from the digital home services market.
-                  </p>
-                  <p>
-                     <GoldText>A-List</GoldText> Home Professionals was built to burn that model down. We aren't a marketplace for names; we are a infrastructure for results. We position elite professionals instead of making them chase.
+                     A-List was built to offer a different model. We help property owners and independent professionals connect directly.
                   </p>
                </div>
 
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {[
                      { title: 'No Bidding Wars', desc: 'We don’t sell your leads to your competitors.', icon: Zap },
-                     { title: 'Verified Only', desc: 'Look for the Verified badge to see who has completed our checks.', icon: ShieldCheck },
+                     { title: 'Verified Badge', desc: 'Look for the Verified badge to see who has completed our checks.', icon: ShieldCheck },
                      { title: 'Direct Access', desc: 'Clean, direct connections with zero interference.', icon: Smartphone },
                      { title: 'Complete Control', desc: 'Everything from funds to messaging in one place.', icon: Layers }
                   ].map((item, i) => (

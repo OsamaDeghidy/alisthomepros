@@ -21,11 +21,11 @@ export default function GuestHelpPage() {
   const faqs = [
     {
       q: "How do I sign up as a Property Owner?",
-      a: "Download the A-List app, select 'I Need a Pro' during onboarding, and follow the verification steps. You'll gain immediate access to our network of verified specialists."
+      a: "Download the A-List app, select 'I Need a Pro' during onboarding, and follow the verification steps. You can then post a project and connect with Home Pros."
     },
     {
       q: "What is the difference between an A-List Member and A-List Certified?",
-      a: "A-List Members are verified professionals inside the network with base visibility. A-List Certified professionals have passed our highest validation standards and are actively positioned for the most premium projects."
+      a: "A-List Members have a profile in the network. Members who pass our license, insurance and identity checks carry the Verified badge. Certified status is earned over time through accountability and professionalism."
     },
     {
       q: "How are payments handled in the ecosystem?",

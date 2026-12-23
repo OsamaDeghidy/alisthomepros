@@ -73,17 +73,6 @@ export default function GuestFooter() {
             </div>
           </div>
 
-          {/* 5. Investors Column (Col 9-10) */}
-          <div className="lg:col-span-2 space-y-8">
-            <h4 className="text-sm font-black uppercase tracking-[0.3em] text-primary-500">Investors</h4>
-            <div className="flex flex-col space-y-5 text-base font-bold text-gray-400">
-              <Link href="/investors" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Why Invest</Link>
-              <Link href="/investors#overview" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Overview</Link>
-              <Link href="/investors#early-access" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Early Access</Link>
-              <Link href="/investor-contact" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Investor Contact</Link>
-            </div>
-          </div>
-
           {/* 6. Legal Column (Col 11-12) */}
           <div className="lg:col-span-2 space-y-8">
             <h4 className="text-sm font-black uppercase tracking-[0.3em] text-primary-500">Legal</h4>
@@ -101,7 +90,7 @@ export default function GuestFooter() {
         <div className="pt-12 border-t border-white/5 flex flex-col lg:flex-row justify-between items-center gap-12">
           <div className="flex flex-col gap-4 items-center lg:items-start">
             <p className="text-[8px] font-black text-gray-600 uppercase tracking-[0.1em] italic max-w-4xl text-center lg:text-left leading-relaxed">
-              A LIST HOME PROS IS A NETWORKING AND MARKETPLACE PLATFORM DESIGNED TO CONNECT A LIST CLIENTS, HOME PROS, CREW MEMBERS, AND SPECIALISTS. A LIST HOME PROS DOES NOT PERFORM CONTRACTING WORK AND IS NOT THE CONTRACTOR OF RECORD FOR PROJECTS LISTED OR FACILITATED THROUGH THE PLATFORM. PROJECT PAYMENTS OR PROJECT FUNDS ACCOUNTS MAY BE FACILITATED THROUGH THIRD-PARTY PAYMENT PROVIDERS. A LIST HOME PROS DOES NOT TAKE OWNERSHIP OF CLIENT OR MEMBER FUNDS AND DOES NOT ACT AS A BANK, ESCROW AGENT, OR MONEY TRANSMITTER. WE DO NOT GUARANTEE THE WORK, CONDUCT, PERFORMANCE, QUALITY, OR OUTCOMES OF ANY MEMBER OR PROJECT.
+              A LIST HOME PROS IS A NETWORKING AND MARKETPLACE PLATFORM DESIGNED TO CONNECT A LIST CLIENTS, HOME PROS, CREW MEMBERS, AND SPECIALISTS. A LIST HOME PROS DOES NOT PERFORM CONTRACTING WORK AND IS NOT THE CONTRACTOR OF RECORD FOR PROJECTS LISTED OR FACILITATED THROUGH THE PLATFORM. HOMEOWNERS PAY HOME PROS DIRECTLY. A-LIST HOME PROS DOES NOT COLLECT OR HOLD PROJECT PAYMENTS AND DOES NOT ACT AS A BANK, ESCROW AGENT, OR MONEY TRANSMITTER. WE DO NOT GUARANTEE THE WORK, CONDUCT, PERFORMANCE, QUALITY, OR OUTCOMES OF ANY MEMBER OR PROJECT.
               <br className="my-1 block" />
               LICENSE VERIFICATION REFLECTS STATUS REPORTED BY THE FLORIDA DBPR AS OF THE DATE OF VERIFICATION AND MAY CHANGE AT ANY TIME. MEMBERS ARE INDEPENDENT BUSINESSES OR INDIVIDUALS AND ARE NOT EMPLOYEES, AGENTS, JOINT VENTURERS, OR REPRESENTATIVES OF A LIST HOME PROS.
               <br className="my-1 block" />

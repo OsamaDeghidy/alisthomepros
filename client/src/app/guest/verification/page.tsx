@@ -33,7 +33,7 @@ const GoldText = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function VerificationPage() {
-  const lastUpdated = "May 2, 2026";
+  const lastUpdated = "December 23, 2026";
   
   const faqSchema = {
     "@context": "https://schema.org",
@@ -101,7 +101,7 @@ export default function VerificationPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                {[
                   { step: '01', icon: FileCheck, title: 'License Verification', desc: 'We confirm every contractor and trade license through the Florida DBPR public records database.' },
-                  { step: '02', icon: ShieldCheck, title: 'Insurance Verification', desc: 'We require a current general liability insurance certificate on file, with A-List Home Pros listed for notification of cancellation.' },
+                  { step: '02', icon: ShieldCheck, title: 'Insurance Verification', desc: 'We require a current general liability insurance certificate on file. We ask to be listed as a certificate holder where possible.' },
                   { step: '03', icon: UserCheck, title: 'Identity Verification', desc: 'We verify each member\'s identity through a third-party identity-verification provider.' },
                   { step: '04', icon: RefreshCw, title: 'Annual Recertification', desc: 'License status, insurance certificates, and member information are reconfirmed every twelve months.' }
                ].map((item, i) => (
@@ -192,7 +192,7 @@ export default function VerificationPage() {
                <div className="space-y-6">
                   <h3 className="text-2xl font-black uppercase italic tracking-tighter">Step 3 — Identity Verification</h3>
                   <p className="text-gray-600 font-medium leading-relaxed">
-                     Every A-List member completes identity verification before becoming visible. We verify government-issued photo ID and perform a liveness check through a third-party provider.
+                     Every member must complete identity verification before carrying the Verified badge. We verify government-issued photo ID and perform a liveness check through a third-party provider.
                   </p>
                </div>
                <div className="space-y-6">
@@ -267,7 +267,7 @@ export default function VerificationPage() {
                   <ul className="space-y-4 text-sm font-black uppercase tracking-tighter">
                      <li>• All 4 Verification Steps</li>
                      <li>• Founding Member Period</li>
-                     <li>• Locked-in Charter Pricing</li>
+                     <li>• Founding rate</li>
                      <li>• Personally Vetted by Founder</li>
                   </ul>
                   <div className="mt-auto pt-8 border-t border-white/10 flex items-center gap-2">
