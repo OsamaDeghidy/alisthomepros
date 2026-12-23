@@ -57,8 +57,7 @@ export default function PricingPage() {
       name: 'HOMEPRO FOUNDING MEMBER',
       description: 'All the tools, visibility, and opportunities you need to grow your professional business and win more work.',
       price: '$200',
-      slashedPrice: '$450',
-      period: 'FOUNDING MEMBER FEE /MO',
+      period: 'FOUNDING RATE /MO',
       features: [
         'Appear in project searches and recommendations',
         'Receive project opportunities from Property Owners',
@@ -85,8 +84,7 @@ export default function PricingPage() {
       name: 'CREW FOUNDING MEMBER',
       description: 'All the tools, visibility, and opportunities you need to grow your crew and get more work.',
       price: '$50',
-      slashedPrice: '$100',
-      period: 'FOUNDING MEMBER FEE /MO',
+      period: 'FOUNDING RATE /MO',
       features: [
         'Create a professional crew profile',
         'Appear in crew searches',
@@ -166,11 +164,6 @@ export default function PricingPage() {
 
               {/* Price Details */}
               <div className="mb-8 flex items-baseline gap-2 bg-gray-50 dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
-                {plan.slashedPrice && (
-                  <span className="text-gray-400 dark:text-gray-600 line-through text-2xl font-bold">
-                    {plan.slashedPrice}
-                  </span>
-                )}
                 <span className="text-5xl font-black text-gray-900 dark:text-white">
                   {plan.price}
                 </span>

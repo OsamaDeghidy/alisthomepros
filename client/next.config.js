@@ -42,7 +42,7 @@ const nextConfig = {
   
   // Image optimization
   images: {
-    domains: ['localhost', '127.0.0.1', 'custrus.com', 'www.custrus.com', 'images.unsplash.com'],
+    domains: ['localhost', '127.0.0.1', 'custrus.com', 'www.custrus.com', 'images.unsplash.com', 'img.youtube.com'],
   },
 };
 

@@ -193,11 +193,11 @@ export default function FounderPage() {
                      </div>
                      1-866-882-5478
                   </a>
-                  <a href="mailto:jwest@alisthp.com" className="flex items-center justify-center lg:justify-start gap-4 text-gray-600 hover:text-primary-600 transition-colors font-bold text-xl">
+                  <a href="mailto:support@alisthomepros.com" className="flex items-center justify-center lg:justify-start gap-4 text-gray-600 hover:text-primary-600 transition-colors font-bold text-xl">
                      <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center">
                         <Mail className="w-6 h-6" />
                      </div>
-                     jwest@alisthp.com
+                     support@alisthomepros.com
                   </a>
                </div>
             </div>

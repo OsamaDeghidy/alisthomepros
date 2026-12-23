@@ -72,10 +72,10 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
                <div className="space-y-10 text-2xl text-gray-600 font-medium leading-relaxed pr-4">
                   <p>
-                     For twenty years, the big platforms have run the same predatory play: capture a property owner's data, package it as a lead, and sell it to five, six, sometimes ten contractors simultaneously. 
+                     Many lead platforms sell the same lead to several contractors. We don’t.
                   </p>
                   <p className="text-gray-950 font-black italic border-l-8 border-primary-500 pl-8 py-4 bg-primary-50/30 pr-4">
-                     It’s a race to the bottom where the only winner is the platform collecting fees on a job that only one person can actually perform. 
+                     Many lead platforms sell the same lead to several contractors. We don’t.
                   </p>
                   <p>
                      Contractors are burning ad budgets on recycled trash. Property owners are getting bombarded by calls from companies they never vetted. Trust has completely evaporated from the digital home services market.
@@ -88,7 +88,7 @@ export default function AboutPage() {
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {[
                      { title: 'No Bidding Wars', desc: 'We don’t sell your leads to your competitors.', icon: Zap },
-                     { title: 'Verified Only', desc: 'If you aren’t elite, you aren’t on the map.', icon: ShieldCheck },
+                     { title: 'Verified Only', desc: 'Look for the Verified badge to see who has completed our checks.', icon: ShieldCheck },
                      { title: 'Direct Access', desc: 'Clean, direct connections with zero interference.', icon: Smartphone },
                      { title: 'Complete Control', desc: 'Everything from funds to messaging in one place.', icon: Layers }
                   ].map((item, i) => (

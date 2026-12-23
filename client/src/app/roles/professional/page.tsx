@@ -111,7 +111,7 @@ export default function ProfessionalRolePage() {
                 <tr>
                   <th className="py-3 px-4 text-left">الميزة</th>
                   <th className="py-3 px-4 text-center">منصتنا</th>
-                  <th className="py-3 px-4 text-center">Angi / Thumbtack</th>
+                  <th className="py-3 px-4 text-center">Other Lead Platforms</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">

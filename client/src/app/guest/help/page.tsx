@@ -29,15 +29,15 @@ export default function GuestHelpPage() {
     },
     {
       q: "How are payments handled in the ecosystem?",
-      a: "All financial transactions are handled securely inside the A-List app. We use milestone-based payments to ensure funds are only released when the work is validated and approved by the project owner."
+      a: "You pay your Home Pro directly, under your own written contract."
     },
     {
       q: "What areas do you currently serve?",
       a: "We are currently focused on the South Florida market, specifically targeting elite construction hubs in Miami-Dade, Broward, and Palm Beach counties."
     },
     {
-      q: "Is there a background check for every professional?",
-      a: "Yes. Every A-List Certified professional goes through a rigorous validation process including credential checks, history of performance, and background screening."
+      q: "How does verification work?",
+      a: "Look for the Verified badge. Verified Home Pros have passed our license, insurance and identity checks."
     }
   ];
 

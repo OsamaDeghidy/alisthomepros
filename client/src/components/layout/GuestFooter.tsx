@@ -58,7 +58,6 @@ export default function GuestFooter() {
               <Link href="/about" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">About</Link>
               <Link href="/inside-a-list" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">How It Works</Link>
               <Link href="/contact" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Contact</Link>
-              <Link href="#" className="text-gray-600 cursor-not-allowed uppercase tracking-wider italic">Careers</Link>
             </div>
           </div>
 
@@ -67,7 +66,7 @@ export default function GuestFooter() {
             <h4 className="text-sm font-black uppercase tracking-[0.3em] text-primary-500">Resources</h4>
             <div className="flex flex-col space-y-5 text-base font-bold text-gray-400">
               <Link href="/start-your-project" className="text-primary-500 hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Post Your Project</Link>
-              <Link href="/media" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Media</Link>
+              <Link href="/inside-a-list#videos" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Media</Link>
               <Link href="/press" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Press & News</Link>
               <Link href="/articles" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Articles</Link>
               <Link href="/help" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Help Center</Link>

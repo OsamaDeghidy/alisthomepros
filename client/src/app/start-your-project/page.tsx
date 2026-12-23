@@ -63,11 +63,11 @@ const CITIES = {
 const FAQ_DATA = [
   {
     q: "How fast will I be matched with a contractor?",
-    a: "An A-List Specialist reviews every project submission. You'll be matched with a vetted A-List Founding Pro within 24–72 hours."
+    a: "An A-List Specialist reviews every project submission. We aim to match you with an A-List Founding Pro within 24-72 hours."
   },
   {
     q: "Will my information be sold to multiple contractors?",
-    a: "No. Unlike traditional lead-gen platforms like Angi or HomeAdvisor, your project goes to one matched contractor — not five. We never sell or resell your information."
+    a: "No. Many lead platforms sell the same lead to several contractors. We don’t."
   },
   {
     q: "Is there a fee to submit a project?",
@@ -122,6 +122,8 @@ export default function PostYourProjectPage() {
     budget: '',
     description: ''
   });
+  const [termsConsent, setTermsConsent] = useState(false);
+  const [smsMarketingConsent, setSmsMarketingConsent] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -154,6 +156,8 @@ Project Category: ${formData.category === 'other' ? `Other: ${formData.otherCate
 Property Address/Area: ${formData.address}
 Timeline: ${formData.timeline}
 Budget: ${formData.budget || 'Not specified'}
+Terms & Match Consent: ${termsConsent ? 'Yes' : 'No'}
+SMS/Marketing Consent: ${smsMarketingConsent ? 'Yes' : 'No'}
 
 Description:
 ${formData.description}
@@ -169,7 +173,7 @@ ${formData.description}
         role_type: 'Client',
         source_path: '/start-your-project',
         lead_source: 'Post Your Project Page',
-        consent: true
+        consent: termsConsent
       });
       toast.success('Project details successfully submitted!');
     } catch (error) {
@@ -194,6 +198,8 @@ ${formData.description}
       budget: '',
       description: ''
     });
+    setTermsConsent(false);
+    setSmsMarketingConsent(false);
     setFormSubmitted(false);
   };
 
@@ -325,7 +331,7 @@ ${formData.description}
               {
                 step: '03',
                 title: 'Manage Securely in the App',
-                desc: 'Communicate directly, coordinate work, and release secure milestone payments directly through the A List application infrastructure.'
+                desc: 'You pay your Home Pro directly, under your own written contract.'
               }
             ].map((step, i) => (
               <div key={i} className="relative p-12 bg-gray-50 rounded-[3rem] border border-gray-100 hover:shadow-2xl hover:-translate-y-1 transition-all group overflow-hidden">
@@ -346,14 +352,14 @@ ${formData.description}
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-10">
             <p className="text-[10px] font-black text-primary-600 uppercase tracking-widest leading-none mb-2">Our Quality Seal</p>
-            <h3 className="text-2xl md:text-3xl font-black text-gray-950 uppercase tracking-tight italic">Every Contractor is Vetted and Validated</h3>
+            <h3 className="text-2xl md:text-3xl font-black text-gray-950 uppercase tracking-tight italic">Look for the Verified badge. Verified Home Pros have passed our license, insurance and identity checks.</h3>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { icon: User, label: 'Personal Match by Founder', sub: 'No automated lead routing' },
               { icon: ShieldCheck, label: 'Florida DBPR Vetted', sub: 'License active & verified' },
               { icon: Lock, label: 'Strict Privacy Guard', sub: 'Details never sold to bidders' },
-              { icon: Clock, label: '24–72 Hr Match Guarantee', sub: 'Direct personal service' }
+              { icon: Clock, label: 'We aim to match you within 24-72 hours', sub: 'Direct personal service' }
             ].map((trust, i) => (
               <div key={i} className="flex flex-col items-center text-center gap-3 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:scale-105 transition-transform">
                 <trust.icon className="w-8 h-8 text-[#B8960C]" />
@@ -585,12 +591,32 @@ ${formData.description}
 
                 <div className="pt-6 space-y-8">
                   <div className="space-y-4">
-                    <p className="text-[11px] text-gray-400 leading-relaxed font-semibold italic px-4">
-                      By submitting, I agree A List Home Pros may contact me by phone, SMS, or email about this project and may share my project details with the matched A List Founding Pro. Message and data rates may apply. Reply STOP to unsubscribe. See <Link href="/privacy" className="underline">Privacy Policy</Link> and <Link href="/terms" className="underline">Terms</Link>.
-                    </p>
-                    <label className="flex items-center gap-4 px-4 cursor-pointer group">
-                      <input type="checkbox" required className="w-6 h-6 rounded-lg border-2 border-gray-200 text-primary-600 focus:ring-primary-500 cursor-pointer" />
-                      <span className="text-xs font-black uppercase tracking-widest text-gray-500 italic group-hover:text-primary-600 transition-colors">I accept the terms of service</span>
+                    <label className="flex items-start gap-4 px-4 cursor-pointer group">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={termsConsent}
+                        onChange={(e) => setTermsConsent(e.target.checked)}
+                        className="mt-1 w-6 h-6 shrink-0 rounded-lg border-2 border-gray-200 text-primary-600 focus:ring-primary-500 cursor-pointer"
+                      />
+                      <span className="text-xs leading-relaxed font-semibold text-gray-600">
+                        I agree to the{' '}
+                        <Link href="/terms" className="underline text-gray-900 hover:text-primary-600">Terms of Service</Link>{' '}
+                        and acknowledge the{' '}
+                        <Link href="/privacy" className="underline text-gray-900 hover:text-primary-600">Privacy Policy</Link>.{' '}
+                        I understand A-List may share my project details with the Home Pro I’m matched with.
+                      </span>
+                    </label>
+                    <label className="flex items-start gap-4 px-4 cursor-pointer group">
+                      <input
+                        type="checkbox"
+                        checked={smsMarketingConsent}
+                        onChange={(e) => setSmsMarketingConsent(e.target.checked)}
+                        className="mt-1 w-6 h-6 shrink-0 rounded-lg border-2 border-gray-200 text-primary-600 focus:ring-primary-500 cursor-pointer"
+                      />
+                      <span className="text-[11px] leading-relaxed font-medium text-gray-500">
+                        By checking this box and entering my phone number above, I agree that A-List Home Professionals, LLC may call and text me at that number, including marketing calls and texts sent using automated technology and prerecorded or artificial voice messages, about A-List services. My consent is not a condition of any purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. I may revoke consent at any time. My check of this box serves as my electronic signature.
+                      </span>
                     </label>
                   </div>
 

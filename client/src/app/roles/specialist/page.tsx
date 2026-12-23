@@ -104,7 +104,7 @@ export default function SpecialistRolePage() {
         
         {/* جدول المقارنة */}
         <div className="mb-12">
-          <h2 className="text-3xl font-bold mb-6">لماذا نحن أفضل من منصات Angi/Thumbtack</h2>
+          <h2 className="text-3xl font-bold mb-6">لماذا نحن أفضل من منصات الليدز التقليدية</h2>
           <div className="overflow-x-auto">
             <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-lg">
               <thead className="bg-gray-800 text-white">

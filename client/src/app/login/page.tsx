@@ -224,7 +224,7 @@ export default function LoginPage() {
               Join the Leading Home Services Platform
             </h3>
             <p className="text-xl text-primary-100 leading-relaxed">
-              Connect with thousands of verified professionals and property owners. Grow your business with A-List Home Pros.
+              Connect with South Florida professionals and property owners. Grow your business with A-List Home Pros.
             </p>
           </div>
 
@@ -236,7 +236,7 @@ export default function LoginPage() {
               </div>
               <div>
                 <h4 className="font-semibold text-lg">Verified Professionals</h4>
-                <p className="text-primary-100">All professionals are verified and background checked</p>
+                <p className="text-primary-100">Look for the Verified badge</p>
               </div>
             </div>
 
@@ -255,8 +255,8 @@ export default function LoginPage() {
                 <Star className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h4 className="font-semibold text-lg">Quality Guaranteed</h4>
-                <p className="text-primary-100">Average 4.9-star rating with money-back guarantee</p>
+                <h4 className="font-semibold text-lg">Direct Communication</h4>
+                <p className="text-primary-100">Connect directly with South Florida Home Pros</p>
               </div>
             </div>
           </div>

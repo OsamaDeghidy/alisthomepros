@@ -84,7 +84,7 @@ export default function VerificationPage() {
               What "Verified" <br/> Actually Means.
            </h1>
            <p className="text-xl md:text-2xl text-white/70 max-w-3xl mx-auto font-medium leading-relaxed italic mb-8">
-              Every contractor, trade, and crew member on A-List Home Pros completes a four-step verification process before they can carry the A-List badge. This is what we check, how we check it, and how often.
+              Members must complete the process before they can carry the badge. Licenses are checked where the trade requires one.
            </p>
            <p className="text-xs font-black text-primary-400 uppercase tracking-[0.3em]">Last updated: {lastUpdated}</p>
         </div>
@@ -323,9 +323,9 @@ export default function VerificationPage() {
             <h2 className="text-4xl font-black uppercase italic tracking-tighter mb-8">Reporting a Concern</h2>
             <p className="text-xl text-gray-500 font-medium mb-12">All reports are reviewed by Jeffrey D. West Jr. directly.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-               <a href="mailto:jwest@alisthp.com" className="p-8 bg-gray-50 rounded-3xl border border-gray-100 hover:border-primary-500 transition-all flex flex-col items-center gap-4">
+               <a href="mailto:support@alisthomepros.com" className="p-8 bg-gray-50 rounded-3xl border border-gray-100 hover:border-primary-500 transition-all flex flex-col items-center gap-4">
                   <Mail className="w-8 h-8 text-primary-600" />
-                  <span className="font-black uppercase italic text-sm">jwest@alisthp.com</span>
+                  <span className="font-black uppercase italic text-sm">support@alisthomepros.com</span>
                </a>
                <a href="tel:18668825478" className="p-8 bg-gray-50 rounded-3xl border border-gray-100 hover:border-primary-500 transition-all flex flex-col items-center gap-4">
                   <Phone className="w-8 h-8 text-primary-600" />

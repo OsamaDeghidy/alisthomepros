@@ -81,7 +81,7 @@ function ProfileContent() {
             {[
                { icon: Award, title: 'Network Founder', value: 'Elite Member' },
                { icon: starIconCode, title: 'Completed Jobs', value: 'Over 500+' },
-               { icon: ShieldCheck, title: 'Verification', value: 'Background Checked' }
+               { icon: ShieldCheck, title: 'Verification', value: 'Verified Badge' }
             ].map((stat, i) => (
                <div key={i} className="bg-white p-8 rounded-[2.5rem] border border-gray-100 flex flex-col items-center text-center">
                   <div className="w-12 h-12 bg-primary-50 text-primary-600 rounded-2xl flex items-center justify-center mb-4">

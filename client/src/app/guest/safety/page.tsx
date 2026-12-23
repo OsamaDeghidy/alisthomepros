@@ -40,7 +40,7 @@ export default function GuestSafetyPage() {
               </div>
               <h3 className="text-2xl font-black text-gray-950 mb-6 uppercase tracking-tighter italic pr-4">Physical Safety</h3>
               <p className="text-lg text-gray-500 font-medium leading-relaxed italic">
-                Mandatory background checks and site safety protocols for all A-List Certified professionals. We prioritize the physical security of property owners and crews above all else.
+                Verified Home Pros have passed our license, insurance and identity checks. Home Pros are responsible for safety on their own job sites.
               </p>
            </div>
 
@@ -50,7 +50,7 @@ export default function GuestSafetyPage() {
               </div>
               <h3 className="text-2xl font-black text-gray-950 mb-6 uppercase tracking-tighter italic pr-4">Financial Protection</h3>
               <p className="text-lg text-gray-500 font-medium leading-relaxed italic">
-                Secure milestone-based payments and funds protection. We ensure that capital is only released when project requirements are met and verified.
+                You pay your Home Pro directly, under your own written contract. Get a signed contract before you pay.
               </p>
            </div>
 
@@ -60,7 +60,7 @@ export default function GuestSafetyPage() {
               </div>
               <h3 className="text-2xl font-black text-gray-950 mb-6 uppercase tracking-tighter italic pr-4">Digital Verification</h3>
               <p className="text-lg text-gray-500 font-medium leading-relaxed italic">
-                Real-time validation of licenses, insurance, and professional standing. Our infrastructure prevents fraud before it enters the network.
+                Licenses and insurance are checked at onboarding and at least once a year.
               </p>
            </div>
 

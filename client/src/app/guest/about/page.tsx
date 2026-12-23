@@ -106,10 +106,10 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
                <div className="space-y-10 text-2xl text-gray-600 font-medium leading-relaxed">
                   <p>
-                     For twenty years, the big platforms have run the same predatory play: capture a property owner's data, package it as a lead, and sell it to five, six, sometimes ten contractors simultaneously. 
+                     Many lead platforms sell the same lead to several contractors. We don’t.
                   </p>
                   <p className="text-gray-950 font-black italic border-l-8 border-primary-500 pl-8 py-4 bg-primary-50/30">
-                     It’s a race to the bottom where the only winner is the platform collecting fees on a job that only one person can actually perform. 
+                     Many lead platforms sell the same lead to several contractors. We don’t.
                   </p>
                   <p>
                      Contractors are burning ad budgets on recycled trash. Property owners are getting bombarded by calls from companies they never vetted. Trust has completely evaporated from the digital home services market.
@@ -122,9 +122,9 @@ export default function AboutPage() {
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {[
                      { title: 'No Bidding Wars', desc: 'We don’t sell your leads to your competitors.', icon: Zap },
-                     { title: 'Verified Only', desc: 'If you aren’t elite, you aren’t on the map.', icon: ShieldCheck },
+                     { title: 'Verified Only', desc: 'Look for the Verified badge to see who has completed our checks.', icon: ShieldCheck },
                      { title: 'Direct Access', desc: 'Clean, direct connections with zero interference.', icon: Smartphone },
-                     { title: 'Secured Payments', desc: 'Processed via Stripe. We never hold your funds.', icon: CreditCard }
+                     { title: 'Direct Payments', desc: 'Homeowners pay Home Pros directly. A-List does not collect or hold project payments.', icon: CreditCard }
                   ].map((item, i) => (
                      <div key={i} className="p-10 bg-gray-50 rounded-[3rem] border border-gray-100 flex flex-col items-start gap-6 hover:shadow-xl transition-all group">
                         <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm group-hover:bg-primary-600 transition-colors">
@@ -167,7 +167,7 @@ export default function AboutPage() {
                      <div className="mt-8 flex flex-col items-center lg:items-start gap-4">
                         <div className="flex items-center gap-3 text-[#B8960C] bg-[#B8960C]/5 px-6 py-3 rounded-2xl border border-[#B8960C]/10">
                            <Phone className="w-5 h-5" />
-                           <span className="font-black text-lg tracking-tighter uppercase italic">1-866-88- A-List</span>
+                           <span className="font-black text-lg tracking-tighter uppercase italic">1-866-882-5478</span>
                         </div>
                         <p className="text-gray-400 font-bold text-[10px] uppercase tracking-[0.3em] pl-2 italic">Direct Founder Access</p>
                      </div>
@@ -263,7 +263,7 @@ export default function AboutPage() {
                <span className="inline-block text-primary-400 pr-10">Inside the App.</span>
             </h2>
             <p className="text-white/60 mb-20 text-2xl md:text-3xl font-medium italic leading-relaxed max-w-3xl mx-auto">
-               Secure payments via Stripe, verified profiles, and milestone tracking are handled exclusively inside the A-List ecosystem. We provide the bridge; we never hold your funds.
+               Homeowners pay Home Pros directly. A-List does not collect or hold project payments.
             </p>
             <Link
                href={APP_GATEWAY_URL}

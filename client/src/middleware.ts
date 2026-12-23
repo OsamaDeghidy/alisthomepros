@@ -16,7 +16,6 @@ export function middleware(request: NextRequest) {
     '/about': '/guest/about',
     '/inside-a-list': '/guest/inside-a-list',
     '/pricing': '/guest/pricing',
-    '/media': '/guest/media',
     '/press': '/guest/press',
     '/articles': '/guest/articles',
     '/help': '/guest/help',
@@ -30,6 +29,14 @@ export function middleware(request: NextRequest) {
 
   // Case-insensitive mapping for static pages
   const normalizedPath = pathname.toLowerCase();
+
+  // Redirect old /media links permanently to Inside A-List video library
+  if (normalizedPath === '/media' || normalizedPath === '/guest/media') {
+    const url = request.nextUrl.clone();
+    url.pathname = '/inside-a-list';
+    url.hash = 'videos';
+    return NextResponse.redirect(url, 308);
+  }
 
   // Redirect old /founder or /guest/founder links to /about
   if (normalizedPath === '/founder' || normalizedPath === '/guest/founder') {

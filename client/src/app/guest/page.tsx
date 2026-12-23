@@ -204,7 +204,7 @@ export default function GuestHomePage() {
                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary-50 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                  <h3 className="text-3xl font-black text-gray-900 mb-4 tracking-tight">Are You a <GoldText>Property Owner</GoldText>?</h3>
                  <p className="text-gray-500 mb-8 font-semibold leading-relaxed">
-                   Post your project today and get matched with vetted A-List Home Pros who can help with residential, commercial, and property improvement needs.
+                   Post your project today and get matched with an A-List Home Pro who can help with residential, commercial, and property improvement needs.
                  </p>
                  
                  <Link 
@@ -215,12 +215,7 @@ export default function GuestHomePage() {
                     <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
                  </Link>
                  
-                 <div className="mt-8 flex items-center justify-center gap-4">
-                    <div className="flex -space-x-2">
-                       {[1,2,3].map(i => <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-gray-200"></div>)}
-                    </div>
-                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Matches Dispatched Daily</span>
-                  </div>
+                 
               </div>
               {/* Decorative Orb */}
               <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-[#B8960C] rounded-full blur-[80px] opacity-10 -z-10"></div>

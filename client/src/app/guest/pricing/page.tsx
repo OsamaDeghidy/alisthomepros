@@ -68,7 +68,6 @@ export default function GuestPricingPage() {
          cta: 'Secure Founding Status',
          isFounding: true,
          isPrimary: true,
-         regularPrice: '$450',
          buttonLink: 'https://pay.alisthomepros.com/b/cNidR991ta0tchxfHMfMA01'
       },
       {
@@ -90,7 +89,6 @@ export default function GuestPricingPage() {
          cta: 'Join as Crew Founder',
          isFounding: true,
          isPrimary: true,
-         regularPrice: '$100',
          buttonLink: 'https://pay.alisthomepros.com/b/aFacN591t1tXgxNeDIfMA02'
       }
    ];
@@ -103,16 +101,10 @@ export default function GuestPricingPage() {
          step: '01'
       },
       {
-         icon: Coins,
-         title: 'Active Multipliers',
-         desc: 'Every successful milestone in your network triggers a builder reward.',
-         step: '02'
-      },
-      {
          icon: TrendingUp,
          title: 'Scale Earnings',
-         desc: 'Watch your referral earnings grow as your bridge connects more professionals.',
-         step: '03'
+         desc: 'Earn 10% of subscription fees from members you personally refer.',
+         step: '02'
       }
    ];
 
@@ -121,16 +113,15 @@ export default function GuestPricingPage() {
       { icon: MessageSquare, title: 'Direct Messaging', desc: 'Communicate securely within the ecosystem.' },
       { icon: Users, title: 'Crew Builder', desc: 'Form or join elite teams for complex projects.' },
       { icon: Star, title: 'Pro Visibility', desc: 'Stand out with the A-List verified badge.' },
-      { icon: Wallet, title: 'Secure Milestone Payouts', desc: 'Payments processed via licensed partners (Stripe). A-List never holds your funds.' },
-      { icon: Scale, title: 'Network Multipliers', desc: 'Earn rewards for growing the A-List network.' },
-      { icon: CreditCard, title: 'Secure & Direct Payments', desc: 'Fast, reliable payouts on project completion.' }
+      { icon: Wallet, title: 'Milestone Tracking', desc: 'Homeowners pay Home Pros directly. A-List does not collect or hold project payments.' },
+      { icon: CreditCard, title: 'Direct Payments', desc: 'Homeowners pay Home Pros directly. A-List does not collect or hold project payments.' }
    ];
 
    const comparison = [
       {
          feature: 'Leads',
          trad: 'Pay for leads — shared with multiple contractors',
-         alist: 'Exclusive, verified opportunities — no bidding wars'
+         alist: 'Project opportunities matched to your trade.'
       },
       {
          feature: 'Quality',
@@ -140,7 +131,7 @@ export default function GuestPricingPage() {
       {
          feature: 'Verification',
          trad: 'No verification — anyone can sign up',
-         alist: 'A list verified not certified on this page'
+         alist: 'Look for the Verified badge'
       },
 
       {
@@ -151,7 +142,7 @@ export default function GuestPricingPage() {
       {
          feature: 'Value',
          trad: 'No community or network value',
-         alist: 'Built-in network multiplier and crew builder'
+         alist: 'Crew builder'
       }
    ];
 
@@ -183,7 +174,7 @@ export default function GuestPricingPage() {
                <h3 className="text-3xl md:text-5xl font-black mb-8 tracking-tighter uppercase italic pr-12 overflow-visible">
                   Founding membership is <span className="text-primary-400">limited</span> to 1,000 A-List Pros.
                </h3>
-               <p className="text-white/40 text-base md:text-lg font-medium tracking-wide">Help us reach our genesis goal. Limited lifetime access remains.</p>
+               <p className="text-white/40 text-base md:text-lg font-medium tracking-wide">Help us reach our genesis goal.</p>
             </div>
          </section>
 
@@ -202,8 +193,8 @@ export default function GuestPricingPage() {
                         <p className="text-xs text-gray-400 font-medium mb-8 leading-relaxed h-12 overflow-hidden">{tier.desc}</p>
 
                         <div className="mb-8">
-                           {tier.isFounding && (tier as any).regularPrice && (
-                              <span className="text-gray-300 line-through text-lg font-black mr-2">{(tier as any).regularPrice}</span>
+                           {tier.isFounding && (
+                              <span className="block text-[10px] font-black uppercase tracking-widest text-primary-600 mb-1">Founding rate:</span>
                            )}
                            <span className="text-4xl font-black text-gray-950">{tier.price}</span>
                            {tier.period && (

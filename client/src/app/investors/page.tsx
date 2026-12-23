@@ -8,7 +8,7 @@ import {
 import { APP_GATEWAY_URL } from '@/config/site';
 
 const INVESTOR_EMAIL = 'info@alisthomepros.com';
-const INVESTOR_PHONE = '1-866-88-ALIST';
+const INVESTOR_PHONE = '1-866-882-5478';
 
 export default function InvestorsPage() {
   return (
