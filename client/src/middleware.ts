@@ -16,6 +16,7 @@ export function middleware(request: NextRequest) {
     '/about': '/guest/about',
     '/inside-a-list': '/guest/inside-a-list',
     '/pricing': '/guest/pricing',
+    '/founding-members': '/guest/founding-members',
     '/press': '/guest/press',
     '/articles': '/guest/articles',
     '/help': '/guest/help',

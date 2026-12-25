@@ -69,7 +69,7 @@ export default function PricingPage() {
         'Business growth resources and platform support'
       ],
       buttonText: 'Secure Founding Status',
-      buttonLink: 'https://pay.alisthomepros.com/b/cNidR991ta0tchxfHMfMA01',
+      buttonLink: 'https://app.alisthomepros.com/join?plan=hp_founding_monthly',
       popular: true,
       badge: 'Most Popular - Founding Member',
       gradient: 'from-amber-50/50 via-white to-amber-50/10 dark:from-amber-950/20 dark:via-gray-900 dark:to-gray-950',
@@ -97,7 +97,7 @@ export default function PricingPage() {
         'Build long term relationships with Home Pros and Property Owners'
       ],
       buttonText: 'Join as Crew Founder',
-      buttonLink: 'https://pay.alisthomepros.com/b/aFacN591t1tXgxNeDIfMA02',
+      buttonLink: 'https://app.alisthomepros.com/join?plan=crew_founding_monthly',
       popular: false,
       badge: 'Limited Spots',
       gradient: 'from-blue-50/50 via-white to-blue-50/10 dark:from-blue-950/20 dark:via-gray-900 dark:to-gray-950',

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { APP_GATEWAY_URL } from '@/config/site';
+import { buildAppJoinUrl } from '@/config/foundingPlans';
 import { motion } from 'framer-motion';
 
 // Gold Component to enforce branding rule
@@ -65,10 +66,10 @@ export default function GuestPricingPage() {
             'Verification and profile credibility tools',
             'Business growth resources and platform support'
          ],
-         cta: 'Secure Founding Status',
+         cta: 'View Founding Home Pro Plans',
          isFounding: true,
          isPrimary: true,
-         buttonLink: 'https://pay.alisthomepros.com/b/cNidR991ta0tchxfHMfMA01'
+         buttonLink: buildAppJoinUrl('hp_founding_monthly')
       },
       {
          name: 'CREW FOUNDING MEMBER',
@@ -89,7 +90,7 @@ export default function GuestPricingPage() {
          cta: 'Join as Crew Founder',
          isFounding: true,
          isPrimary: true,
-         buttonLink: 'https://pay.alisthomepros.com/b/aFacN591t1tXgxNeDIfMA02'
+         buttonLink: buildAppJoinUrl('crew_founding_monthly')
       }
    ];
 
@@ -172,9 +173,18 @@ export default function GuestPricingPage() {
                   Founders Circle Initiative
                </div>
                <h3 className="text-3xl md:text-5xl font-black mb-8 tracking-tighter uppercase italic pr-12 overflow-visible">
-                  Founding membership is <span className="text-primary-400">limited</span> to 1,000 A-List Pros.
+                  Founding Annual Deals: <span className="text-primary-400">$800</span> Home Pro / <span className="text-primary-400">$200</span> Crew.
                </h3>
-               <p className="text-white/40 text-base md:text-lg font-medium tracking-wide">Help us reach our genesis goal.</p>
+               <p className="text-white/60 text-base md:text-lg font-medium tracking-wide mb-8">
+                  Renew on time and keep your founding rate. Home Pros can also start with the $600 Starter plan.
+               </p>
+               <Link
+                  href="/founding-members"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-primary-600 text-white font-black text-xs uppercase tracking-widest hover:bg-primary-500 transition-all shadow-lg shadow-primary-600/20"
+               >
+                  View Founding Member Plans
+                  <ArrowRight className="w-4 h-4" />
+               </Link>
             </div>
          </section>
 
