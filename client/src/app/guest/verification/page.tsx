@@ -190,9 +190,9 @@ export default function VerificationPage() {
             {/* Step 3 & 4 (Consolidated for space but distinct) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
                <div className="space-y-6">
-                  <h3 className="text-2xl font-black uppercase italic tracking-tighter">Step 3 — Identity Verification</h3>
+                  <h3 className="text-2xl font-black uppercase italic tracking-tighter">Step 3 — Identity &amp; Role Requirements</h3>
                   <p className="text-gray-600 font-medium leading-relaxed">
-                     Every member must complete identity verification before carrying the Verified badge. We verify government-issued photo ID and perform a liveness check through a third-party provider.
+                     Identity verification uses government-issued photo ID and a liveness check through a third-party provider. For both Home Pro paths (Contractors and Subcontractors), ID verification is optional and work photos are required; for Crew Members, ID verification is required and work photos are optional. Subcontractors may optionally post opportunities for work requiring no license.
                   </p>
                </div>
                <div className="space-y-6">

@@ -33,7 +33,7 @@ export default function GuestFooter() {
                 More Than a Network. <GoldText>An Ecosystem</GoldText>
               </p>
               <p className="text-gray-400 text-sm font-semibold leading-relaxed max-w-md">
-                The platform connecting property owners, Home Pros, crews, and specialists through trusted relationships, project opportunities, and a growing construction ecosystem.
+                A-List connects property owners and industry partners with contractors, subcontractors, crew members and specialists across South Florida.
               </p>
               <p className="text-gray-500 text-xs font-semibold leading-relaxed max-w-md">
                 Whether you're posting a project, looking for work, building a team, or growing your business, A-List Home Pros helps you connect with the right people.
@@ -56,6 +56,7 @@ export default function GuestFooter() {
             <h4 className="text-sm font-black uppercase tracking-[0.3em] text-primary-500">Company</h4>
             <div className="flex flex-col space-y-5 text-base font-bold text-gray-400">
               <Link href="/about" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">About</Link>
+              <Link href="/roles" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Find Your Place</Link>
               <Link href="/inside-a-list" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">How It Works</Link>
               <Link href="/contact" className="hover:text-[#B8960C] transition-colors uppercase tracking-wider italic">Contact</Link>
             </div>

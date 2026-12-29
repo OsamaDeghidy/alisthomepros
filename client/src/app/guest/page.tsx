@@ -24,6 +24,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { APP_GATEWAY_URL } from '@/config/site';
 import { homepageApi } from '@/services/homepageApi';
+import FindYourPlaceSection from '@/components/roles/FindYourPlaceSection';
 import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useRef } from 'react';
@@ -96,52 +97,68 @@ export default function GuestHomePage() {
     {
       id: 'home-pros',
       title: 'I Am a Home Pro',
-      power: 'Scale your business',
-      desc: 'Access high-value jobs and grow your business with elite tools.',
+      power: 'Grow Your Business',
+      desc: 'Discover new project opportunities, connect with property owners, build professional relationships and expand your team.',
       icon: Hammer,
-      cta: "I'm a Home Pro",
+      cta: 'I’m a Home Pro',
+      href: '/roles#home-pro',
       slug: 'pro',
       image: '/home_pro_card.png'
     },
     {
       id: 'crew-members',
       title: 'I Am a Crew Member',
-      power: 'Secure consistent work',
-      desc: 'Find consistent work and join elite teams on South Florida’s top jobs.',
+      power: 'Find Your Next Opportunity',
+      desc: 'Showcase your skills, connect with contractors and trade businesses, and discover work opportunities in your area.',
       icon: HardHat,
-      cta: "I'm Crew",
+      cta: 'I’m a Crew Member',
+      href: '/roles#crew',
       slug: 'crew',
       image: '/crew_member_card.png'
     },
     {
+      id: 'subcontractor',
+      title: 'I Run My Own Trade Business',
+      power: 'Home Pro Subcontractor',
+      desc: 'Find subcontracting opportunities, receive invitations from contractors and showcase completed projects.',
+      icon: Briefcase,
+      cta: 'Explore Subcontractor',
+      href: '/roles#subcontractor',
+      slug: 'subcontractor',
+      image: '/home_pro_card.png'
+    },
+    {
       id: 'property-owners',
-      title: 'I Need a Pro',
-      power: 'Total project control',
-      desc: 'Post projects. Get matched. Stay in control of your property vision.',
+      title: 'Property Owner',
+      power: 'Start Your Project',
+      desc: 'Post projects, compare credentials, receive responses and invite nearby professionals.',
       icon: Building2,
-      cta: 'I Need a Pro',
+      cta: 'Explore Owner Guide',
+      href: '/roles#homeowner',
       slug: 'property-owner',
       image: '/property_owner_card.png'
     },
     {
-      id: 'specialists',
-      title: 'I Am a Specialist',
-      power: 'Monetize expertise',
-      desc: 'Manage projects and earn from coordination in our elite ecosystem.',
-      icon: Target,
-      cta: "I'm a Specialist",
-      slug: 'specialist',
-      image: '/specialist_card.png'
+      id: 'industry-partners',
+      title: 'Industry Partner',
+      power: 'Hire for Clients or Properties',
+      desc: 'Coordinate authorized projects for clients, build vendor networks and track multiple properties.',
+      icon: Users,
+      cta: 'Explore Industry Partners',
+      href: '/roles#industry-partner',
+      slug: 'industry-partner',
+      image: '/referral_partner_card.png'
     },
     {
-      id: 'referral-partners',
-      title: 'I Want to Earn',
-      power: 'Residual network income',
-      desc: 'Build your network and earn recurring income from every connection.',
-      icon: Share2,
-      cta: 'I Want to Earn',
-      slug: 'partner',
-      image: '/referral_partner_card.png'
+      id: 'specialists',
+      title: 'I Am a Specialist',
+      power: 'Project Coordination',
+      desc: 'Help owners, businesses and teams with consultations, planning, estimates and communication.',
+      icon: Target,
+      cta: 'Explore Specialists',
+      href: '/roles#specialist',
+      slug: 'specialist',
+      image: '/specialist_card.png'
     }
   ];
 
@@ -224,92 +241,8 @@ export default function GuestHomePage() {
         </div>
       </section>
 
-      {/* Role Selection Section */}
-      <section className="py-32 px-4 bg-white relative overflow-hidden">
-         <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20">
-               <h2 className="text-4xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight">Choose Your Role to Enter Inside A-List</h2>
-               <p className="text-xl text-gray-500 max-w-2xl mx-auto font-medium leading-relaxed">Choose your role to enter Inside A-List. Every user home has a role. Every role has a power.</p>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-               {audiences.filter(a => a.slug === 'pro' || a.slug === 'crew').map((audience) => (
-                  <a 
-                    key={audience.id}
-                    href={getRegisterUrl(audience.slug)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative aspect-[4/5] rounded-[3.5rem] overflow-hidden group/card block border border-gray-100 shadow-2xl"
-                  >
-                     <Image 
-                       src={audience.image} 
-                       alt={audience.title}
-                       fill
-                       className="object-cover transition-transform duration-700 group-hover/card:scale-110"
-                     />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-                     
-                     <div className="absolute inset-0 p-10 flex flex-col justify-end">
-                        <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 border border-white/20">
-                           <audience.icon className="w-6 h-6 text-white" />
-                        </div>
-                        <span className="text-primary-400 font-black text-[10px] uppercase tracking-[0.2em] mb-2">{audience.power}</span>
-                        <h3 className="text-3xl font-black text-white mb-4 uppercase italic">{audience.title}</h3>
-                        <p className="text-white/70 font-medium leading-relaxed mb-8 line-clamp-2 md:line-clamp-3">{audience.desc}</p>
-                        <div className="flex items-center text-white font-black text-sm uppercase tracking-widest bg-white/10 w-fit px-6 py-3 rounded-xl border border-white/10 backdrop-blur-sm group-hover/card:bg-primary-600 group-hover/card:border-primary-500 transition-all italic">
-                           {audience.cta}
-                           <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover/card:translate-x-2" />
-                        </div>
-                     </div>
-                  </a>
-               ))}
-            </div>
-
-            <div className="mt-16 max-w-2xl mx-auto">
-               <button 
-                  onClick={() => setIsAccordionOpen(!isAccordionOpen)}
-                  className="w-full flex items-center justify-between p-6 bg-gray-50 rounded-2xl font-black uppercase italic tracking-widest text-gray-500 hover:bg-gray-100 transition-all border border-gray-100"
-               >
-                  <span>More Ways to Join</span>
-                  <Zap className={`w-5 h-5 transition-transform duration-300 ${isAccordionOpen ? 'rotate-180 text-primary-600' : ''}`} />
-               </button>
-               
-               <AnimatePresence>
-                 {isAccordionOpen && (
-                   <motion.div 
-                     initial={{ height: 0, opacity: 0 }}
-                     animate={{ height: 'auto', opacity: 1 }}
-                     exit={{ height: 0, opacity: 0 }}
-                     className="overflow-hidden"
-                   >
-                     <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {audiences.filter(a => a.slug === 'specialist' || a.slug === 'partner').map((audience) => (
-                           <a 
-                              key={audience.id}
-                              href={getRegisterUrl(audience.slug)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-6 bg-white border border-gray-100 rounded-3xl hover:border-primary-500 transition-all group"
-                           >
-                              <div className="flex items-center gap-4 mb-4">
-                                 <div className="w-10 h-10 bg-primary-50 rounded-xl flex items-center justify-center">
-                                    <audience.icon className="w-5 h-5 text-primary-600" />
-                                 </div>
-                                 <h4 className="font-black uppercase italic text-gray-900">{audience.title}</h4>
-                               </div>
-                               <p className="text-xs text-gray-500 font-medium mb-4">{audience.desc}</p>
-                               <div className="text-[10px] font-black uppercase text-primary-600 flex items-center">
-                                  Learn More <ArrowRight className="ml-1 w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                               </div>
-                           </a>
-                        ))}
-                     </div>
-                   </motion.div>
-                 )}
-               </AnimatePresence>
-            </div>
-         </div>
-      </section>
+      {/* Role Selection Section — Find Your Place (HTML design integrated directly on homepage) */}
+      <FindYourPlaceSection embedded />
 
       
       {/* The A-List Edge Section */}

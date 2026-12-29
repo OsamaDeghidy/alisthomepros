@@ -20,6 +20,30 @@ export default function GuestHelpPage() {
 
   const faqs = [
     {
+      q: "Which role should I choose?",
+      a: (
+        <>
+          Compare Home Pro – Contractor, Home Pro – Subcontractor, Crew Member, Property Owner, Industry Partner and Specialist side by side on our{" "}
+          <Link href="/roles" className="text-primary-600 font-bold hover:underline">
+            Find Your Place
+          </Link>{" "}
+          page.
+        </>
+      )
+    },
+    {
+      q: "Can I explore before signing in?",
+      a: (
+        <>
+          Yes. You can explore every role description, membership rate and introductory video on{" "}
+          <Link href="/roles" className="text-primary-600 font-bold hover:underline">
+            Find Your Place
+          </Link>{" "}
+          without creating an account.
+        </>
+      )
+    },
+    {
       q: "How do I sign up as a Property Owner?",
       a: "Download the A-List app, select 'I Need a Pro' during onboarding, and follow the verification steps. You can then post a project and connect with Home Pros."
     },

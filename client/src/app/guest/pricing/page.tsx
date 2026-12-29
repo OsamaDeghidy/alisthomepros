@@ -23,7 +23,10 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { APP_GATEWAY_URL } from '@/config/site';
-import { buildAppJoinUrl } from '@/config/foundingPlans';
+import {
+   MONTHLY_PRICING_TABLE,
+   getMonthlyPricingByGroup,
+} from '@/config/foundingPlans';
 import { motion } from 'framer-motion';
 
 // Gold Component to enforce branding rule
@@ -32,16 +35,22 @@ const GoldText = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function GuestPricingPage() {
+   const contractorPricing = getMonthlyPricingByGroup('home_pro');
+   const subcontractorPricing = getMonthlyPricingByGroup('subcontractor');
+   const crewPricing = getMonthlyPricingByGroup('crew');
+
    const tiers = [
       {
+         id: 'free',
          name: 'FREE NETWORK ACCESS',
          price: '$0',
          period: 'FREE FOREVER',
+         standardRate: '',
          desc: 'Start building your presence inside the A-List ecosystem.',
          features: [
             'Create your profile',
             'Explore opportunities in your area',
-            'Connect with Property Owners, Home Pros, Specialists, and Crew Members',
+            'Connect with Property Owners, Industry Partners, Home Pros, Specialists, and Crew Members',
             'Build your reputation and activity history',
             'Receive platform updates and announcements',
             'Access basic visibility within the network'
@@ -49,48 +58,69 @@ export default function GuestPricingPage() {
          cta: 'Get Started Free',
          isFounding: false,
          isPrimary: false,
-         buttonLink: '/register?tier=free'
+         buttonLink: APP_GATEWAY_URL
       },
       {
-         name: 'HOMEPRO FOUNDING MEMBER',
-         price: '$200',
+         id: 'home-pro',
+         name: 'HOME PRO – CONTRACTOR',
+         price: `$${contractorPricing.foundingMonthly}`,
          period: '/mo',
-         desc: 'All the tools, visibility, and opportunities you need to grow your professional business and win more work.',
+         standardRate: `Standard $${contractorPricing.standardMonthly}/mo`,
+         desc: 'For licensed contracting businesses that lead projects and hire subcontractors or crew.',
          features: [
             'Appear in project searches and recommendations',
             'Receive project opportunities from Property Owners',
-            'Submit interest on posted projects',
-            'Build reviews and trust signals',
+            'Work directly with owners within your verified license scope',
+            'Search for and hire Subcontractors and Crew Members',
+            'Post subcontracting opportunities',
             'Access Project Hub communication tools',
-            'Request Crew Members when needed',
             'Verification and profile credibility tools',
             'Business growth resources and platform support'
          ],
-         cta: 'View Founding Home Pro Plans',
+         cta: 'View Contractor Plans',
          isFounding: true,
          isPrimary: true,
-         buttonLink: buildAppJoinUrl('hp_founding_monthly')
+         buttonLink: '/founding-members#home-pro'
       },
       {
-         name: 'CREW FOUNDING MEMBER',
-         price: '$50',
+         id: 'subcontractor',
+         name: 'HOME PRO – SUBCONTRACTOR*',
+         price: `$${subcontractorPricing.foundingMonthly}`,
          period: '/mo',
-         desc: 'All the tools, visibility, and opportunities you need to grow your crew and get more work.',
+         standardRate: `Proposed standard $${subcontractorPricing.standardMonthly}/mo`,
+         desc: 'For specialized trade businesses. Monthly options only — provisional rates pending final approval.',
+         features: [
+            'Find subcontracting opportunities',
+            'Receive invitations from contractors',
+            'Showcase completed projects',
+            'Hire Crew Members',
+            'Optionally post opportunities for work requiring no license',
+            'Accept direct property owner jobs only when no license is required'
+         ],
+         cta: 'View Subcontractor Plans',
+         isFounding: true,
+         isPrimary: true,
+         buttonLink: '/founding-members#subcontractor'
+      },
+      {
+         id: 'crew',
+         name: 'CREW MEMBER',
+         price: `$${crewPricing.foundingMonthly}`,
+         period: '/mo',
+         standardRate: `Standard $${crewPricing.standardMonthly}/mo`,
+         desc: 'For individual workers, skilled laborers, and helpers joining professional teams.',
          features: [
             'Create a professional crew profile',
             'Appear in crew searches',
-            'Receive work opportunities from Home Pros',
+            'Receive work opportunities from contractors and trade businesses',
+            'Set your hourly rate, availability, and service area',
             'Build ratings and work history',
-            'Track projects and activity',
-            'Showcase skills, certifications, and experience',
-            'Access opportunities across the ecosystem',
-            'Increase visibility as your profile grows',
-            'Build long term relationships with Home Pros and Property Owners'
+            'Work photos optional'
          ],
-         cta: 'Join as Crew Founder',
+         cta: 'View Crew Plans',
          isFounding: true,
          isPrimary: true,
-         buttonLink: buildAppJoinUrl('crew_founding_monthly')
+         buttonLink: '/founding-members#crew'
       }
    ];
 
@@ -190,29 +220,38 @@ export default function GuestPricingPage() {
 
          {/* Membership Tiers Grid */}
          <section className="py-24 px-4 -mt-20 relative z-20">
-            <div className="max-w-6xl mx-auto">
-               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="max-w-7xl mx-auto">
+               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                   {tiers.map((tier, i) => (
-                     <div key={i} className={`flex flex-col bg-white rounded-[3rem] p-8 border ${tier.isPrimary ? 'border-primary-600 ring-4 ring-primary-50' : 'border-gray-100'} shadow-2xl hover:scale-[1.02] transition-all group relative overflow-hidden`}>
+                     <div
+                        key={i}
+                        id={tier.id}
+                        className={`scroll-mt-28 flex flex-col bg-white rounded-[2.5rem] p-7 border ${tier.isPrimary ? 'border-primary-600 ring-4 ring-primary-50' : 'border-gray-100'} shadow-2xl hover:scale-[1.01] transition-all group relative overflow-hidden`}
+                     >
                         {tier.isFounding && (
-                           <div className="bg-primary-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full self-start mb-6 -ml-2 -mt-2">
-                              Founding Status
+                           <div className="bg-primary-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full self-start mb-5 -ml-1 -mt-1">
+                              {tier.id === 'subcontractor' ? 'Monthly Only · Provisional' : 'Founding Status'}
                            </div>
                         )}
-                        <h3 className={`text-xl font-black mb-2 uppercase tracking-tight ${tier.isPrimary ? 'text-primary-600' : 'text-gray-900'}`}>{tier.name}</h3>
-                        <p className="text-xs text-gray-400 font-medium mb-8 leading-relaxed h-12 overflow-hidden">{tier.desc}</p>
+                        <h3 className={`text-lg font-black mb-2 uppercase tracking-tight ${tier.isPrimary ? 'text-primary-600' : 'text-gray-900'}`}>{tier.name}</h3>
+                        <p className="text-xs text-gray-500 font-medium mb-6 leading-relaxed min-h-[3.5rem]">{tier.desc}</p>
 
-                        <div className="mb-8">
+                        <div className="mb-6">
                            {tier.isFounding && (
-                              <span className="block text-[10px] font-black uppercase tracking-widest text-primary-600 mb-1">Founding rate:</span>
+                              <span className="block text-[10px] font-black uppercase tracking-widest text-primary-600 mb-1">
+                                 {tier.id === 'subcontractor' ? 'Proposed founding:' : 'Founding rate:'}
+                              </span>
                            )}
                            <span className="text-4xl font-black text-gray-950">{tier.price}</span>
                            {tier.period && (
                               <span className="text-gray-400 text-xs font-black uppercase tracking-widest ml-1">{tier.period}</span>
                            )}
+                           {tier.standardRate && (
+                              <span className="block text-[11px] font-bold text-gray-500 mt-1">{tier.standardRate}</span>
+                           )}
                         </div>
 
-                        <ul className="space-y-4 mb-10 flex-1">
+                        <ul className="space-y-3 mb-8 flex-1">
                            {tier.features.map((f, j) => (
                               <li key={j} className="flex items-start gap-2 text-xs font-bold text-gray-600">
                                  <Check className="w-4 h-4 text-success-500 shrink-0 mt-0.5" />
@@ -238,6 +277,45 @@ export default function GuestPricingPage() {
                         )}
                      </div>
                   ))}
+               </div>
+
+               {/* Shared Monthly Membership Comparison Table */}
+               <div className="max-w-4xl mx-auto mt-14 bg-white rounded-3xl border border-gray-200 shadow-lg overflow-hidden">
+                  <div className="px-6 py-4 bg-gray-950 text-white flex flex-wrap items-center justify-between gap-2">
+                     <h2 className="text-xs font-black uppercase tracking-[0.22em]">Monthly Membership Comparison</h2>
+                     <Link href="/roles" className="text-[11px] font-bold text-primary-400 hover:underline">
+                        Not sure which role fits? Explore Find Your Place
+                     </Link>
+                  </div>
+                  <div className="overflow-x-auto">
+                     <table className="w-full text-left text-sm">
+                        <thead className="bg-gray-50 border-b border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+                           <tr>
+                              <th className="px-6 py-3 font-black">Membership</th>
+                              <th className="px-6 py-3 font-black text-right">Founding</th>
+                              <th className="px-6 py-3 font-black text-right">Standard</th>
+                              <th className="px-6 py-3 font-black text-right">Savings/mo</th>
+                           </tr>
+                        </thead>
+                        <tbody className="divide-y divide-gray-100">
+                           {MONTHLY_PRICING_TABLE.map((row) => (
+                              <tr key={row.group}>
+                                 <td className="px-6 py-4 font-bold text-gray-900">
+                                    <Link href={`/founding-members${row.anchor}`} className="hover:text-primary-600 hover:underline">
+                                       {row.label}{row.provisional ? '*' : ''}
+                                    </Link>
+                                 </td>
+                                 <td className="px-6 py-4 text-right font-black text-primary-600">${row.foundingMonthly}/mo</td>
+                                 <td className="px-6 py-4 text-right text-gray-700">${row.standardMonthly}/mo</td>
+                                 <td className="px-6 py-4 text-right font-bold text-success-600">${row.savingsMonthly}/mo</td>
+                              </tr>
+                           ))}
+                        </tbody>
+                     </table>
+                  </div>
+                  <p className="px-6 py-3 text-xs text-gray-500 border-t border-gray-100">
+                     * Both Subcontractor rates are provisional and subject to final approval. No annual or Starter plan is currently offered for Subcontractor.
+                  </p>
                </div>
             </div>
          </section>

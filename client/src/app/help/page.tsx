@@ -20,6 +20,30 @@ export default function HelpPage() {
 
   const faqs = [
     {
+      q: "Which role should I choose?",
+      a: (
+        <>
+          Compare Home Pro – Contractor, Home Pro – Subcontractor, Crew Member, Property Owner, Industry Partner and Specialist side by side on our{" "}
+          <Link href="/roles" className="text-primary-600 font-bold hover:underline">
+            Find Your Place
+          </Link>{" "}
+          page.
+        </>
+      )
+    },
+    {
+      q: "Can I explore before signing in?",
+      a: (
+        <>
+          Yes. You can explore every role description, membership rate and introductory video on{" "}
+          <Link href="/roles" className="text-primary-600 font-bold hover:underline">
+            Find Your Place
+          </Link>{" "}
+          without creating an account.
+        </>
+      )
+    },
+    {
       q: "How do I sign up as a Property Owner?",
       a: "Download the A-List app, select 'I Need a Pro' during onboarding, and follow the verification steps. You can then post a project and connect with Home Pros."
     },
@@ -29,7 +53,7 @@ export default function HelpPage() {
     },
     {
       q: "How are payments handled in the ecosystem?",
-      a: "All financial transactions are handled securely inside the A-List app. We use milestone-based payments to ensure funds are only released when the work is validated and approved by the project owner."
+      a: "You pay your Home Pro directly, under your own written contract. A-List does not collect or hold project payments."
     },
     {
       q: "What areas do you currently serve?",

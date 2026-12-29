@@ -14,6 +14,7 @@ export function middleware(request: NextRequest) {
   const gatewayRoutes: Record<string, string> = {
     '/': '/guest',
     '/about': '/guest/about',
+    '/roles': '/guest/roles',
     '/inside-a-list': '/guest/inside-a-list',
     '/pricing': '/guest/pricing',
     '/founding-members': '/guest/founding-members',

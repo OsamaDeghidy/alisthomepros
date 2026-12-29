@@ -78,7 +78,7 @@ export default function AboutPage() {
                 <GoldText>A-List</GoldText> Home Professionals is a high-performance ecosystem, engineered specifically to support South Florida's dedicated construction and home service professionals.
               </p>
               <p className="text-primary-400">
-                Moving beyond outdated directories, we connect property owners directly with qualified professionals through a platform built on trust, transparency, and high service standards.
+                A-List connects property owners and industry partners with contractors, subcontractors, crew members and specialists across South Florida.
               </p>
              <div className="pt-8">
                 <Link href={APP_GATEWAY_URL} target="_blank" className="inline-flex items-center gap-4 px-12 py-6 bg-white text-gray-950 rounded-[2.5rem] font-black text-xl hover:bg-primary-50 transition-all shadow-2xl shadow-primary-500/20">
